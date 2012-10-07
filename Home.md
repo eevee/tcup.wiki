@@ -1,1 +1,1 @@
-Welcome to the tcup wiki!
+Something resembling a spec is available at [Planning](https://github.com/eevee/tcup/wiki/Planning).
