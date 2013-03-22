@@ -38,11 +38,16 @@ Primary git commands:
 ## Particular git problems
 
 * Weird subsyntax: push/pull, `git pull origin master` vs `git merge origin/master`
+    * Even more of a problem: file-vs-commit-vs-branch is often ambiguous and requires a `--` somewhere.  Ideally, avoid ever allowing this to happen
 * Awkward to programmatically get some simple things: current branch, list of changed files
 * Some short options reused for different things, or not reused
 * git doesn't try very hard to do something useful; e.g., `git add` with no args just prints an error
-* git doesn't remember where a branch "came from", making some history traversal particularly awkward
+* Human-friendly questions that don't map well to the DAG are hard to answer
+    * git doesn't remember where a branch "came from", making some history traversal particularly awkward
+    * What branches have I published?  What can I safely rebase?
 * stage vs cache vs index
+* Multi-stage tasks (rebasing, merging) don't try very hard to stop you from doing unusual things 
+* Too much overloading: `git reset`, `git checkout` each do half a dozen very different things
 * Output is sometimes cryptic to the point of being line noise; e.g. the following useful exchange:
 
         eevee@jarooda ~/rc.git ⚘ git pull --ff-only
@@ -65,16 +70,24 @@ Primary git commands:
 ## Particularly problematic git commands
 
 - `git rebase`
-  - 'forward-port local commits blah blah blah'. it is too magical. split up this thing's many moods
-  - tcup squash rev..range; tcup stir up-to-rev (interactive rebase); tcup transplant... need i go on?
-    - i actually want to expand your `tcup amend` to allow amending an arbitrary commit, so no need for "fixup!" silliness
-    - also, yes.
+    - 'forward-port local commits blah blah blah'. it is too magical. split up this thing's many moods.
+    - tcup squash rev..range; tcup stir up-to-rev (interactive rebase); tcup transplant... need i go on?
+    - expand `tcup amend` to allow amending an arbitrary commit, so no need for "fixup!" silliness; lots of warnings of course
+    - i can't change my mind on a `rebase -i` order partway through, after discovering that i put two commits in the wrong order, and have to start from scratch and recreate all my changes
+        - for that matter, i wish i could see the reflog visually
+    - wouldn't mind a visual representation of how the proposed stack together, either (detect how badly each might conflict?)
 - `git revert`
-  - annoying because every other VCS means 'give me a pristine copy of this file'
-    - yes, `git checkout` means multiple things and this is none of them
+    - annoying because every other VCS means 'give me a pristine copy of this file', not 'reverse this commit'
+    - `git checkout` means multiple things and this is none of them
 - `git reset`
-  - this command apparently has erectile dysfunction - soft, mixed, hard???
-    - it all makes sense if you read the manpage but the ultimate effects seem thoroughly unrelated
+    - this command apparently has erectile dysfunction - soft, mixed, hard???  it all makes sense if you read the manpage but the ultimate effects seem thoroughly unrelated
+
+## Common tasks that aren't cleanly handled
+
+* Do anything while I have work in progress
+* Compare current branches to remotes (and possibly delete junk ones)
+* I did this work on the wrong branch, oops!
+* Have a stash per branch
 
 ## Steal from these
 
@@ -255,6 +268,9 @@ Spiritual equivalent to `git stash`.  Unsure how this should work, but I do know
 
 ## Things we're missing
 
+Everything git does that isn't covered above:
+
+* Config.
 * All the fiddly power of `git log`, most of which is probably not necessary in the immediate future.
 * Full rebasing.  I can think of half a dozen ways this could be better than in git, but I don't know quite how it should look.  Maybe I should list the ways.
     * Conflicts are confusing; "us" and "them" are backwards from a merge.
@@ -268,7 +284,7 @@ Spiritual equivalent to `git stash`.  Unsure how this should work, but I do know
 * Notes.
 * Blame.  (I guess we can basically rip off `tig blame`.)
 * Plumbing.  To be fair, the only plumbing I've ever really used is `for-each-ref`; most of git's is kind of useless.
-* Submodules.  Which is okay, because they suck.  Maybe subtrees, or rig our own thing.
+* Submodules.  Which is okay, because they suck.  Maybe subtrees, or rig our own thing?
 * Describe.  Perhaps should just be the default, baked into a lot of commands.
 * Daemon.
 * Email integration.
