@@ -64,12 +64,16 @@ Primary git commands:
 
 ## Particularly problematic git commands
 
-- `git rebase`: - 'forward-port local commits blah blah blah'. it is too magical. split up this thing's many moods - tcup squash rev..range; tcup stir up-to-rev (interactive rebase); tcup transplant... need i go on?
+- `git rebase`
+  - 'forward-port local commits blah blah blah'. it is too magical. split up this thing's many moods
+  - tcup squash rev..range; tcup stir up-to-rev (interactive rebase); tcup transplant... need i go on?
     - i actually want to expand your `tcup amend` to allow amending an arbitrary commit, so no need for "fixup!" silliness
     - also, yes.
-- `git revert` - annoying because every other VCS means 'give me a pristine copy of this file'
+- `git revert`
+  - annoying because every other VCS means 'give me a pristine copy of this file'
     - yes, `git checkout` means multiple things and this is none of them
-- `git reset` - this command apparently has erectile dysfunction - soft, mixed, hard???
+- `git reset`
+  - this command apparently has erectile dysfunction - soft, mixed, hard???
     - it all makes sense if you read the manpage but the ultimate effects seem thoroughly unrelated
 
 ## Steal from these
