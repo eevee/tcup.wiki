@@ -72,6 +72,10 @@ Primary git commands:
 - `git reset` - this command apparently has erectile dysfunction - soft, mixed, hard???
     - it all makes sense if you read the manpage but the ultimate effects seem thoroughly unrelated
 
+## Steal from these
+
+* [legit](http://www.git-legit.org/)
+
 
 # tcup UI
 
