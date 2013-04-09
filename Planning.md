@@ -130,7 +130,9 @@ Opposite of `tcup stage`.  Like `git reset --mixed`.
 
 ### `tcup ignore`
 
-Launches a TUI that looks through your untracked junk and helps you add stuff to your .gitignore so you never see it again.
+Launches a TUI that looks through your untracked junk and helps you add stuff to your .gitignore so you never see it again?  Or maybe that should be part of a little crappy file-browser interface.
+
+Should also do the Right Thing for ignoring already-tracked files, i.e. `--assume-unchanged` with some loud angry caveats.
 
 ### `tcup status`
 
