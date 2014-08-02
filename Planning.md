@@ -35,7 +35,35 @@ Primary git commands:
 * Really, try to avoid Git's porcelain terminology. Look at how other VCSes work and try to map those onto git's plumbing concepts.
 * Paired verbs should work in parallel ways.
 
-# tcup UI
+# General behavior
+
+* Commands reserve the right to be interactive, especially when run with no arguments or when encountering ambiguous/dangerous behavior, _unless_ run with `tcup -B` (for batch) _or_ `TCUP_BATCH` is true _or_ stdout is not a terminal.
+* Commands reserve the right to have beautiful and completely unparseable human output, including fullscreen curses gizmos.  Batch mode should have structured output.  Thorny commands should support a `-j` that produces JSON output.
+* Avoid using switches to select between wildly different behaviors.  Use subcommands (or subsubsubsubcommands) whenever possible.
+* Commands should take objects before subcommands, e.g. `tcup branch <branchname> rm`.  (?)
+
+# tcup by task
+
+## Basic workflow
+
+Create a repository:
+* `tcup new`
+
+Add some files:
+* `tcup stage` (interactive by default)
+* `tcup stage file...`
+* `tcup stage -k` (stage any known files)
+
+Oops!  Unstage that!
+* `tcup unstage` (interactive by default)
+* `tcup unstage file...`
+
+## Sharing work
+
+Clone a repository
+
+
+# tcup by command
 
 ## Basic workflow
 
@@ -184,9 +212,13 @@ TODO this should also be your `git reset --hard`, with some option that indicate
 
 ## Unfucking things
 
+### `tcup undo`
+
 ### `tcup reverse {commit}`
 
 Apply the inverse patch of `{commit}` to the current `HEAD`.
+
+NOTE: Future merges screw with this!  Avoid that problem somehow?
 
 ### `tcup amend`
 
