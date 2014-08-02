@@ -35,65 +35,6 @@ Primary git commands:
 * Really, try to avoid Git's porcelain terminology. Look at how other VCSes work and try to map those onto git's plumbing concepts.
 * Paired verbs should work in parallel ways.
 
-## Particular git problems
-
-* Weird subsyntax: push/pull, `git pull origin master` vs `git merge origin/master`
-    * Even more of a problem: file-vs-commit-vs-branch is often ambiguous and requires a `--` somewhere.  Ideally, avoid ever allowing this to happen
-* Awkward to programmatically get some simple things: current branch, list of changed files
-* Some short options reused for different things, or not reused
-* git doesn't try very hard to do something useful; e.g., `git add` with no args just prints an error
-* Human-friendly questions that don't map well to the DAG are hard to answer
-    * git doesn't remember where a branch "came from", making some history traversal particularly awkward
-    * What branches have I published?  What can I safely rebase?
-* stage vs cache vs index
-* Multi-stage tasks (rebasing, merging) don't try very hard to stop you from doing unusual things 
-* Too much overloading: `git reset`, `git checkout` each do half a dozen very different things
-* Output is sometimes cryptic to the point of being line noise; e.g. the following useful exchange:
-
-        eevee@jarooda ~/rc.git ⚘ git pull --ff-only
-        remote: Counting objects: 38, done.
-        remote: Compressing objects: 100% (33/33), done.
-        remote: Total 33 (delta 21), reused 0 (delta 0)
-        Unpacking objects: 100% (33/33), done.
-        From git.veekun.com:rc
-           de88fa2..f4ed310  master     -> origin/master
-        Updating de88fa2..f4ed310
-        Fast-forward
-         .XCompose | 109 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--------
-         .ackrc    |   3 +++
-         .vimrc    |  44 ++++++++++++++++++++++++++++++++++++++++----
-         .zshrc    |  27 +++++++++++++++++++++------
-         4 files changed, 165 insertions(+), 18 deletions(-)
-
-    The first few lines tell me something is going on, but hell if I know what.  The diffstat is useful, but what I really wanted to know was just how many commits I got, and I'm not sure if any of these numbers tell me that.  Clearly fewer than 38.  Or 33.  21?
-
-## Particularly problematic git commands
-
-- `git rebase`
-    - 'forward-port local commits blah blah blah'. it is too magical. split up this thing's many moods.
-    - tcup squash rev..range; tcup stir up-to-rev (interactive rebase); tcup transplant... need i go on?
-    - expand `tcup amend` to allow amending an arbitrary commit, so no need for "fixup!" silliness; lots of warnings of course
-    - i can't change my mind on a `rebase -i` order partway through, after discovering that i put two commits in the wrong order, and have to start from scratch and recreate all my changes
-        - for that matter, i wish i could see the reflog visually
-    - wouldn't mind a visual representation of how the proposed stack together, either (detect how badly each might conflict?)
-- `git revert`
-    - annoying because every other VCS means 'give me a pristine copy of this file', not 'reverse this commit'
-    - `git checkout` means multiple things and this is none of them
-- `git reset`
-    - this command apparently has erectile dysfunction - soft, mixed, hard???  it all makes sense if you read the manpage but the ultimate effects seem thoroughly unrelated
-
-## Common tasks that aren't cleanly handled
-
-* Do anything while I have work in progress
-* Compare current branches to remotes (and possibly delete junk ones)
-* I did this work on the wrong branch, oops!
-* Have a stash per branch
-
-## Steal from these
-
-* [legit](http://www.git-legit.org/)
-
-
 # tcup UI
 
 ## Basic workflow
