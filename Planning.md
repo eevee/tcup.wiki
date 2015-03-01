@@ -25,6 +25,10 @@ Primary git commands:
 - git reset
 - git stash
 
+## Other third-party gizmos
+
+* http://www.git-legit.org/
+
 ## Goals
 
 * Be 100% compatible with an arbitrary git repository.  Being less _functional_ is allowed (if we optionally rely on tcup-specific metadata, for example), but we should never be broken or outright useless.
